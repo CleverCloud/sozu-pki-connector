@@ -3,28 +3,27 @@ name = "sozu-pki-connector"
 description = "This application retrieve pki in a directory and load them into Sōzu"
 homepage = "https://github.com/CleverCloud/sozu-pki-connector"
 documentation = "https://github.com/CleverCloud/sozu-pki-connector/blob/main/README.md"
-version = "0.2.0"
+version = "0.3.0"
 rust-version = "1.95.0"
 edition = "2021"
-license-file = "LICENSE"
+license = "Apache-2.0"
+repository = "https://github.com/CleverCloud/sozu-pki-connector"
 authors = ["Emmanuel Bosquet <emmanuel.bosquet@clever-cloud.com>", "Florentin Dubois <florentin.dubois@clever-cloud.com>"]
 
 [dependencies]
-axum = { version = "^0.6.20", features = ["tokio"] }
-config = "^0.14.0"
-clap = { version = "^4.3.21", features = ["derive"] }
-hyper = { version = "^0.14.27", default-features = false, features = ["http1", "server"] }
-mime = "^0.3.17"
-once_cell = "^1.18.0"
+axum = { version = "^0.8.9", features = ["http2", "tokio"] }
+config = "^0.15.27"
+clap = { version = "^4.6.10", features = ["derive"] }
+mime = "^0.3.18"
 paw = "^1.0.0"
-prometheus = "^0.13.3"
-serde = { version = "^1.0.183", features = ["derive"] }
-serde_json = "^1.0.104"
-sentry = { version = "^0.32.2", default-features = false, features = ["backtrace", "contexts", "panic", "reqwest", "rustls"] }
-sentry-tracing = "^0.32.2"
-sozu-client = "^0.7.1"
-sozu-command-lib = "^2.3.7"
-thiserror = "^1.0.44"
-tokio = { version = "^1.29.1", features = ["macros", "rt", "signal"] }
-tracing = "^0.1.37"
-tracing-subscriber = "^0.3.17"
+prometheus = "^0.14.0"
+serde = { version = "^1.0.229", features = ["derive"] }
+serde_json = "^1.0.154"
+sentry = { version = "^0.49.6", default-features = false, features = ["backtrace", "contexts", "panic", "reqwest", "rustls"] }
+sentry-tracing = "^0.49.6"
+sozu-client = "^0.7.2"
+sozu-command-lib = "^2.3.8"
+thiserror = "^2.0.21"
+tokio = { version = "^1.54.1", features = ["fs", "macros", "net", "rt", "signal", "time"] }
+tracing = "^0.1.44"
+tracing-subscriber = "^0.3.23"

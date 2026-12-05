@@ -2,9 +2,13 @@
 //!
 //! This module provides a watcher to handle certificates refreshment
 
-use std::{collections::HashMap, path::PathBuf, sync::Arc, time::Duration};
+use std::{
+    collections::HashMap,
+    path::PathBuf,
+    sync::{Arc, LazyLock},
+    time::Duration,
+};
 
-use once_cell::sync::Lazy;
 use prometheus::{register_int_counter_vec, IntCounterVec};
 use sozu_client::{
     channel::ConnectionProperties, config::canonicalize_command_socket, Client, Sender,
@@ -21,7 +25,7 @@ use crate::svc::{
 // -----------------------------------------------------------------------------
 // Telemetry
 
-static CERTIFICATE_REQUEST_EMITTED: Lazy<IntCounterVec> = Lazy::new(|| {
+static CERTIFICATE_REQUEST_EMITTED: LazyLock<IntCounterVec> = LazyLock::new(|| {
     register_int_counter_vec!(
         "proxy_manager_certificate_request_emitted",
         "Number of request emitted by the certificate daemon",
@@ -30,7 +34,7 @@ static CERTIFICATE_REQUEST_EMITTED: Lazy<IntCounterVec> = Lazy::new(|| {
     .expect("'proxy_manager_certificate_request_emitted' to not be already registered")
 });
 
-static CERTIFICATE_REQUEST_EMITTED_ERROR: Lazy<IntCounterVec> = Lazy::new(|| {
+static CERTIFICATE_REQUEST_EMITTED_ERROR: LazyLock<IntCounterVec> = LazyLock::new(|| {
     register_int_counter_vec!(
         "proxy_manager_certificate_request_emitted_error",
         "Number of request emitted by the certificate daemon in error",
