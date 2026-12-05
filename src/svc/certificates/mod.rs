@@ -10,7 +10,8 @@ use std::{
 
 use sozu_command_lib::{
     certificate::{
-        calculate_fingerprint, get_cn_and_san_attributes, parse_pem, parse_x509, split_certificate_chain, CertificateError, Fingerprint
+        calculate_fingerprint, get_cn_and_san_attributes, parse_pem, parse_x509,
+        split_certificate_chain, CertificateError, Fingerprint,
     },
     proto::command::CertificateAndKey,
 };
